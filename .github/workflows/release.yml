@@ -64,7 +64,7 @@ jobs:
         if: steps.vt.outputs.enabled == 'true'
         # VirusTotal returns 409 if this exact file was already submitted; the report exists, keep going.
         continue-on-error: true
-        uses: crazy-max/ghaction-virustotal@v4
+        uses: crazy-max/ghaction-virustotal@v5
         with:
           vt_api_key: ${{ secrets.VT_API_KEY }}
           files: |
