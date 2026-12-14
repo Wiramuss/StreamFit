@@ -1,0 +1,54 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: StreamFit version
+      placeholder: "1.0.1 (Settings, About)"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and driver
+      placeholder: "NVIDIA GeForce RTX 4070, driver 566.xx"
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone or tablet
+      placeholder: "Samsung Galaxy S25 Ultra (SM-S938B), Steam Link 1.3.x"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log excerpt
+      description: From `%APPDATA%\StreamFit\streamfit.log` (Settings, Open data folder). Remove anything private first.
+      render: text

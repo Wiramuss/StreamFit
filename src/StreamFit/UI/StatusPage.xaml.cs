@@ -25,7 +25,7 @@ public partial class StatusPage : UserControl
         var c = App.Controller;
         WatchSwitch.IsChecked = c.Watching;
 
-        bool found = c.Watcher.LogFound;
+        bool found = DemoData.Active || c.Watcher.LogFound;
         LogDot.Fill = (Brush)FindResource(found ? "SuccessBrush" : "WarnBrush");
         LogText.Text = Loc.Get(found ? "Status.LogFound" : "Status.LogMissing");
 

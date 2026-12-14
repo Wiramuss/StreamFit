@@ -1,0 +1,29 @@
+name: Phone preset request
+description: Ask for a phone or tablet to be added to the built-in presets
+labels: [preset]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Device name
+      placeholder: "Samsung Galaxy S25 Ultra"
+    validations:
+      required: true
+  - type: input
+    id: resolution
+    attributes:
+      label: Screen resolution in pixels (long side x short side)
+      placeholder: "3120 x 1440"
+    validations:
+      required: true
+  - type: input
+    id: steam_name
+    attributes:
+      label: Name shown by Steam (optional)
+      description: Use "Detect last connected device" on the Devices page.
+      placeholder: "SM-S938B"
+  - type: input
+    id: source
+    attributes:
+      label: Source of the resolution (optional)
+      description: Manufacturer spec page or similar.

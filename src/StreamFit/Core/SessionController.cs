@@ -19,7 +19,7 @@ public sealed class SessionController : IDisposable
     public DisplayMode? Target { get; private set; }
     public bool Switched { get; private set; }
     public bool TestRunning { get; private set; }
-    public bool Watching => Watcher.Running;
+    public bool Watching => DemoData.Active || Watcher.Running;
 
     public event Action? Changed;
 
@@ -45,6 +45,24 @@ public sealed class SessionController : IDisposable
     }
 
     void RaiseChanged() => Changed?.Invoke();
+
+    /// <summary>Fills in a sample "streaming" session for documentation screenshots (demo mode only).</summary>
+    public void LoadDemo(DisplayMode target, DateTime since)
+    {
+        lock (_gate)
+        {
+            _events.Clear();
+            void Add(int minutesAfter, string text) => _events.Insert(0, (since.AddMinutes(minutesAfter).AddSeconds(minutesAfter % 7), text));
+            Add(-95, Loc.Format("Event.SessionStarted", DemoData.DeviceName));
+            Add(-95, Loc.Format("Event.Switched", target.ToString()));
+            Add(-41, Loc.Get("Event.SessionEnded"));
+            Add(-41, Loc.Format("Event.Restored", DemoData.Native.ToString()));
+            Add(0, Loc.Format("Event.SessionStarted", DemoData.DeviceName));
+            Add(0, Loc.Format("Event.Switched", target.ToString()));
+            Active = true; Switched = true; Device = DemoData.DeviceName; Since = since;
+            ProfileName = "Samsung Galaxy S25 Ultra"; Target = target;
+        }
+    }
 
     public void StartWatching() { Watcher.Start(); RaiseChanged(); }
 

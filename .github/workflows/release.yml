@@ -1,0 +1,71 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build and attach files to (for example v1.0.1)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+      VT_API_KEY: ${{ secrets.VT_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test StreamFit.sln -c Release
+
+      - name: Publish single-file exe
+        run: >
+          dotnet publish src/StreamFit -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true -o dist
+
+      - name: Compute SHA-256 checksums
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash dist/StreamFit.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  StreamFit.exe" | Out-File -FilePath dist/SHA256SUMS.txt -Encoding ascii
+          Get-Content dist/SHA256SUMS.txt
+
+      - name: Upload exe and checksums to the release
+        shell: pwsh
+        run: gh release upload "$env:TAG" dist/StreamFit.exe dist/SHA256SUMS.txt --clobber
+
+      - name: Check for VirusTotal key
+        id: vt
+        shell: pwsh
+        run: |
+          if ([string]::IsNullOrEmpty($env:VT_API_KEY)) {
+            "enabled=false" >> $env:GITHUB_OUTPUT
+            Write-Host "VT_API_KEY is not set; skipping the VirusTotal scan."
+          } else {
+            "enabled=true" >> $env:GITHUB_OUTPUT
+          }
+
+      - name: Scan with VirusTotal
+        if: steps.vt.outputs.enabled == 'true'
+        uses: crazy-max/ghaction-virustotal@v4
+        with:
+          vt_api_key: ${{ secrets.VT_API_KEY }}
+          files: |
+            ./dist/StreamFit.exe
+          update_release_body: true
+          request_rate: 4

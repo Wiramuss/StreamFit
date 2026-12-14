@@ -22,6 +22,7 @@ public static class GpuInfo
     /// <summary>Prefers a discrete NVIDIA/AMD adapter over Intel integrated graphics.</summary>
     public static (GpuVendor Vendor, string Name) Detect()
     {
+        if (DemoData.Active) return (GpuVendor.Nvidia, DemoData.GpuName);
         var names = new List<string>();
         try
         {

@@ -13,8 +13,12 @@ public static class ThemeService
     [DllImport("dwmapi.dll")]
     static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
 
+    /// <summary>Overrides the system theme/accent (screenshot mode only).</summary>
+    public static bool? ForceDark { get; set; }
+
     public static bool IsDark()
     {
+        if (ForceDark is { } f) return f;
         try
         {
             using var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
@@ -25,6 +29,7 @@ public static class ThemeService
 
     static Color SystemAccent()
     {
+        if (ForceDark != null) return Color.FromRgb(0x00, 0x78, 0xD4);
         try
         {
             using var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\DWM");

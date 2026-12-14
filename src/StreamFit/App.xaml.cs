@@ -26,6 +26,18 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // Hidden documentation mode: no mutex, watcher, tray, autostart or display change.
+        int shot = Array.IndexOf(e.Args, "--screenshots");
+        if (shot >= 0)
+        {
+            var outDir = shot + 1 < e.Args.Length ? e.Args[shot + 1] : "screenshots";
+            _exiting = true;
+            try { ScreenshotMode.Run(System.IO.Path.GetFullPath(outDir)); }
+            catch (Exception ex) { Console.Error.WriteLine(ex); }
+            Shutdown();
+            return;
+        }
+
         _mutex = new Mutex(true, MutexName, out bool first);
         if (!first)
         {
@@ -73,6 +85,12 @@ public partial class App : Application
         {
             new DeviceProfile { Name = "Samsung Galaxy S25 Ultra", ScreenWidth = 3120, ScreenHeight = 1440, TargetWidth = first.Width, TargetHeight = first.Height }
         };
+    }
+
+    internal static void UseDemo(AppSettings settings, SessionController controller)
+    {
+        Settings = settings;
+        Controller = controller;
     }
 
     public static void SaveSettings() => SettingsStore.Save(Settings);

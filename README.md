@@ -1,8 +1,52 @@
-# StreamFit
+<p align="center">
+  <img src="docs/icon.png" width="96" alt="StreamFit icon">
+</p>
 
-**Make Steam Link fill your phone's screen.** StreamFit switches your PC's display to your phone's aspect ratio while you stream with Steam Remote Play, and switches it back when you stop.
+<h1 align="center">StreamFit</h1>
 
-English | [Türkçe](README.tr.md)
+<p align="center">
+  <b>Make Steam Link fill your phone's screen.</b><br>
+  StreamFit matches your PC display to your phone's aspect ratio while you stream with Steam Remote Play, then puts everything back when you stop.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Wiramuss/StreamFit/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Wiramuss/StreamFit?sort=semver"></a>
+  <a href="https://github.com/Wiramuss/StreamFit/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Wiramuss/StreamFit/total"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/Wiramuss/StreamFit"></a>
+  <a href="https://github.com/Wiramuss/StreamFit/actions/workflows/ci.yml"><img alt="Build status" src="https://github.com/Wiramuss/StreamFit/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="#security--virus-scan"><img alt="Scanned on VirusTotal" src="https://img.shields.io/badge/VirusTotal-scanned%20every%20release-394EFF?logo=virustotal&logoColor=white"></a>
+</p>
+
+<p align="center">
+  English | <a href="README.tr.md">Türkçe</a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/devices-dark-en.png" width="860" alt="StreamFit Devices page with a Samsung Galaxy S25 Ultra profile and suggested stream resolutions">
+</p>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/status-light-en.png" alt="Status page showing an active stream"></td>
+    <td><img src="docs/screenshots/gpu-guide-light-en.png" alt="Step-by-step GPU guide for adding a custom resolution"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Status: live session, current and native mode</sub></td>
+    <td align="center"><sub>GPU guide: add the resolution in a few steps</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/guide-light-en.png" alt="Setup guide with Steam and Steam Link settings"></td>
+    <td><img src="docs/screenshots/settings-light-en.png" alt="Settings page"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Setup guide: Steam, Steam Link and phone settings</sub></td>
+    <td align="center"><sub>Settings: language, tray, autostart</sub></td>
+  </tr>
+</table>
+
+Every screenshot comes in dark and light themes and in English and Turkish: see [`docs/screenshots`](docs/screenshots). They are generated from sample data with `StreamFit.exe --screenshots <folder>`.
 
 ## What it does
 
@@ -20,6 +64,19 @@ Before                         After (with StreamFit)
 
 StreamFit watches Steam's streaming log. When a session starts, it changes the primary display to a resolution that matches your phone (for example 1920x888). When the session ends, it restores your normal resolution. It uses the standard Windows display API, so it works with any GPU.
 
+## Features
+
+- Detects Steam Remote Play and Steam Link sessions automatically.
+- Switches the display when the stream starts and restores it when it ends, on exit, and on the next launch after a crash.
+- One profile per phone or tablet, matched by the Steam client name; built-in presets that you can extend with a JSON file.
+- Resolution suggestions that match the phone's aspect ratio and fit your monitor.
+- Tells you whether the resolution exists on your display and shows vendor-specific steps (NVIDIA, AMD, Intel) to add it.
+- Safe 10-second test that reverts on its own.
+- Setup guide for Steam, Steam Link, Samsung and network settings.
+- Tray icon with pause, "Restore resolution now" and exit; optional start with Windows.
+- Dark and light theme, English and Turkish.
+- No network access, no telemetry, MIT licensed.
+
 ## Requirements
 
 - Windows 10 or 11 (64-bit)
@@ -28,7 +85,7 @@ StreamFit watches Steam's streaming log. When a session starts, it changes the p
 
 ## Download
 
-Get `StreamFit.exe` from the [Releases page](https://github.com/Wiramuss/StreamFit/releases/latest). It is a single self-contained file, so no installation or .NET runtime is needed.
+Get `StreamFit.exe` from the [Releases page](https://github.com/Wiramuss/StreamFit/releases/latest). It is a single self-contained file, so no installation or .NET runtime is needed. Verify it first if you like: see [Security & virus scan](#security--virus-scan).
 
 ## Quick start
 
@@ -106,6 +163,9 @@ Make sure watching is on (Status page) and that "Steam streaming log found" is g
 **Where are the logs?**
 `%APPDATA%\StreamFit\streamfit.log` (open it from Settings, Open data folder). Settings are in `settings.json` in the same folder.
 
+**Windows SmartScreen warns about the file.**
+See [Security & virus scan](#security--virus-scan).
+
 ## FAQ
 
 **Does it work with Moonlight / Sunshine?**
@@ -118,7 +178,27 @@ No. It only changes the primary display mode during a stream and restores it aft
 Any. It uses the Windows `ChangeDisplaySettingsEx` API. The custom resolution itself is added in your GPU's control panel.
 
 **Can I add more phone presets?**
-Yes. Create `%APPDATA%\StreamFit\presets.json` with entries like `{ "name": "My phone", "width": 2400, "height": 1080 }` in a JSON array.
+Yes. Create `%APPDATA%\StreamFit\presets.json` with entries like `{ "name": "My phone", "width": 2400, "height": 1080 }` in a JSON array, or [open a phone preset request](https://github.com/Wiramuss/StreamFit/issues/new?template=phone_preset.yml).
+
+**Does it connect to the internet?**
+No. See [SECURITY.md](SECURITY.md) for exactly what the app does and does not do.
+
+## Security & virus scan
+
+StreamFit is open source and the executable is built from this repository.
+
+- **Automatic VirusTotal scan.** Every release `StreamFit.exe` is built and uploaded by GitHub Actions ([`release.yml`](.github/workflows/release.yml)) and then scanned on [VirusTotal](https://www.virustotal.com/). The scan link is added to that release's notes.
+- **Checksums.** Each release also contains `SHA256SUMS.txt`.
+- **Verify your download.** In PowerShell, from the folder with the file:
+
+  ```powershell
+  Get-FileHash .\StreamFit.exe -Algorithm SHA256
+  ```
+
+  The hash must match the line for `StreamFit.exe` in `SHA256SUMS.txt`.
+- **SmartScreen.** The executable is not code-signed, so Windows SmartScreen may show "Windows protected your PC" for a new or rarely downloaded file. Choose **More info**, then **Run anyway** if the checksum matches.
+- **Rare false positives.** Single-file .NET apps that change display settings can occasionally be flagged by one or two heuristic engines. If that happens, compare the result with the VirusTotal report linked in the release notes, or build the app yourself (below).
+- **The code is open.** Read it, audit it, or build it: see [Build from source](#build-from-source). To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Build from source
 
@@ -133,6 +213,12 @@ dotnet publish src/StreamFit -c Release -r win-x64 --self-contained true ^
 ```
 
 The executable is written to `dist/StreamFit.exe`. UI text lives in `src/StreamFit/Core/Strings.cs` (English and Turkish).
+
+To regenerate the screenshots from a build: `StreamFit.exe --screenshots docs/screenshots`.
+
+## Contributing
+
+Bug reports, phone presets, translations and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) first.
 
 ## License
 

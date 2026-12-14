@@ -18,9 +18,9 @@ public partial class SettingsPage : UserControl
         LangBox.Items.Add("English");
         LangBox.Items.Add("Türkçe");
         LangBox.SelectedIndex = System.Array.IndexOf(_langCodes, App.Settings.Language) is var i and >= 0 ? i : 0;
-        StartupSwitch.IsChecked = StartupService.IsEnabled();
+        StartupSwitch.IsChecked = !DemoData.Active && StartupService.IsEnabled();
         TraySwitch.IsChecked = App.Settings.CloseToTray;
-        DataPath.Text = AppPaths.Dir;
+        DataPath.Text = DemoData.Active ? @"%APPDATA%\StreamFit" : AppPaths.Dir;
         var v = Assembly.GetExecutingAssembly().GetName().Version;
         AboutText.Text = Loc.Format("Settings.AboutText", v == null ? "1.0.0" : $"{v.Major}.{v.Minor}.{v.Build}");
         _loading = false;

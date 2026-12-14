@@ -11,6 +11,7 @@ public static class Logger
 
     public static void Info(string message)
     {
+        if (DemoData.Active) return;
         try
         {
             lock (Gate)

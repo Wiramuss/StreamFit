@@ -65,6 +65,7 @@ public static class DisplayModeService
 
     public static DisplayMode? GetCurrent()
     {
+        if (DemoData.Active) return DemoData.Current;
         var dm = NewDevMode();
         if (!EnumDisplaySettings(PrimaryDeviceName(), ENUM_CURRENT_SETTINGS, ref dm)) return null;
         return new DisplayMode((int)dm.dmPelsWidth, (int)dm.dmPelsHeight, (int)dm.dmDisplayFrequency);
@@ -84,7 +85,7 @@ public static class DisplayModeService
     }
 
     public static IReadOnlyList<DisplayMode> GetModes() =>
-        EnumAll().Select(d => new DisplayMode((int)d.dmPelsWidth, (int)d.dmPelsHeight, (int)d.dmDisplayFrequency))
+        DemoData.Active ? DemoData.Modes() : EnumAll().Select(d => new DisplayMode((int)d.dmPelsWidth, (int)d.dmPelsHeight, (int)d.dmDisplayFrequency))
                  .Distinct().ToList();
 
     public static bool HasMode(int w, int h) => GetModes().Any(m => m.Width == w && m.Height == h);
@@ -107,6 +108,7 @@ public static class DisplayModeService
 
     public static bool Apply(DisplayMode mode, out string message)
     {
+        if (DemoData.Active) { message = "demo mode"; return false; }
         var dev = PrimaryDeviceName();
         var dm = EnumAll().Where(d => d.dmPelsWidth == mode.Width && d.dmPelsHeight == mode.Height)
                           .OrderBy(d => Math.Abs((int)d.dmDisplayFrequency - mode.Refresh)).Cast<DEVMODE?>().FirstOrDefault();

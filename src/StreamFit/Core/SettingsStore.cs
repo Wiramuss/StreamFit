@@ -24,6 +24,7 @@ public static class SettingsStore
 
     public static void Save(AppSettings s)
     {
+        if (DemoData.Active) return;
         try
         {
             AppPaths.Ensure();

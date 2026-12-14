@@ -2,6 +2,14 @@
 
 All notable changes to StreamFit are documented here.
 
+## [1.0.1] - 2026-12-15
+
+- Hidden `--screenshots <folder>` mode renders every page in dark/light and English/Turkish from sample data (no watcher, tray, autostart or display change); README screenshots are generated with it.
+- Status text in the sidebar now wraps instead of being cut off.
+- GitHub Actions: CI (build and test), release workflow that uploads `SHA256SUMS.txt` and scans `StreamFit.exe` on VirusTotal, CodeQL, Dependabot.
+- Security policy, contributing guide, code of conduct, issue and pull request templates, `.editorconfig`, `.gitattributes`.
+- Rewritten English and Turkish READMEs with screenshots and a security and virus scan section.
+
 ## [1.0.0] - 2026-12-15
 
 First release.
