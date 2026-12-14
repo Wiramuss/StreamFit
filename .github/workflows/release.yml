@@ -62,10 +62,33 @@ jobs:
 
       - name: Scan with VirusTotal
         if: steps.vt.outputs.enabled == 'true'
+        # VirusTotal returns 409 if this exact file was already submitted; the report exists, keep going.
+        continue-on-error: true
         uses: crazy-max/ghaction-virustotal@v4
         with:
           vt_api_key: ${{ secrets.VT_API_KEY }}
           files: |
             ./dist/StreamFit.exe
-          update_release_body: true
+          update_release_body: false
           request_rate: 4
+
+      - name: Add VirusTotal report link to the release notes
+        if: steps.vt.outputs.enabled == 'true'
+        shell: pwsh
+        run: |
+          $h = (Get-FileHash dist/StreamFit.exe -Algorithm SHA256).Hash.ToLower()
+          $section = @(
+            '<!-- vt-scan:start -->'
+            '### 🛡️ Virus scan / Virüs taraması'
+            ''
+            'This release was scanned automatically on VirusTotal by GitHub Actions. / Bu sürüm GitHub Actions tarafından otomatik olarak VirusTotal''de tarandı.'
+            ''
+            '| File / Dosya | Report / Rapor | SHA-256 |'
+            '|---|---|---|'
+            "| ``StreamFit.exe`` | [VirusTotal report](https://www.virustotal.com/gui/file/$h/detection) | ``$h`` |"
+            '<!-- vt-scan:end -->'
+          )
+          $body = gh release view "$env:TAG" --json body --jq .body
+          $body = [regex]::Replace(($body -join "`n"), '(?s)\s*<!-- vt-scan:start -->.*?<!-- vt-scan:end -->', '')
+          Set-Content -Path notes.md -Value ($body.TrimEnd() + "`n`n" + ($section -join "`n") + "`n") -Encoding utf8NoBOM
+          gh release edit "$env:TAG" --notes-file notes.md
