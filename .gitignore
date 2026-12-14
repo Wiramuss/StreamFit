@@ -1,0 +1,14 @@
+## .NET
+bin/
+obj/
+dist/
+publish/
+*.user
+*.suo
+*.pdb
+.vs/
+.idea/
+TestResults/
+*.log
+.DS_Store
+Thumbs.db

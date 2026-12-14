@@ -1,0 +1,66 @@
+<UserControl x:Class="StreamFit.UI.StatusPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:StreamFit.UI">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="32,28,32,28" MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Text="{ui:T Status.Title}" Style="{StaticResource H1}"/>
+            <TextBlock Text="{ui:T Status.Subtitle}" Style="{StaticResource Subtle}" Margin="0,6,0,24"/>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{ui:T Status.Watching}" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{ui:T Status.WatchingDesc}" Style="{StaticResource Subtle}" Margin="0,4,0,10"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="LogDot" Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="LogText" Style="{StaticResource Subtle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <CheckBox x:Name="WatchSwitch" Grid.Column="1" Style="{StaticResource Switch}" VerticalAlignment="Top"
+                              AutomationProperties.Name="{ui:T Status.Watching}" Click="WatchSwitch_Click"/>
+                </Grid>
+            </Border>
+
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{ui:T Status.Display}" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{ui:T Status.Current}" Style="{StaticResource Label}" Margin="0,12,0,2"/>
+                        <TextBlock x:Name="CurrentText" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock Text="{ui:T Status.Native}" Style="{StaticResource Label}" Margin="0,12,0,2"/>
+                        <TextBlock x:Name="NativeText" FontSize="14"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{ui:T Status.Session}" Style="{StaticResource H2}"/>
+                        <TextBlock x:Name="SessionTitle" FontSize="18" FontWeight="SemiBold" Margin="0,12,0,2"/>
+                        <TextBlock x:Name="SessionDetail" Style="{StaticResource Subtle}"/>
+                        <Button x:Name="RestoreBtn" Content="{ui:T Status.RestoreNow}" Margin="0,14,0,0" HorizontalAlignment="Left" Click="Restore_Click"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{ui:T Status.Events}" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="NoEvents" Text="{ui:T Status.NoEvents}" Style="{StaticResource Subtle}"/>
+                    <ItemsControl x:Name="EventList" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="74"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Time}" Style="{StaticResource Subtle}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Text}" FontSize="13"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,40 @@
+<Window x:Class="StreamFit.UI.GpuGuideWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:StreamFit.UI"
+        Title="StreamFit" Width="640" Height="680" MinWidth="520" MinHeight="480"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Icon="pack://application:,,,/Assets/streamfit.ico"
+        Background="{DynamicResource BgBrush}" FontFamily="{StaticResource UiFont}" FontSize="14"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Grid Margin="28,24,28,20">
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="0,0,10,0">
+                <TextBlock Text="{ui:T Gpu.Title}" Style="{StaticResource H1}" FontSize="24"/>
+                <TextBlock x:Name="Intro" Style="{StaticResource Subtle}" Margin="0,6,0,4"/>
+                <TextBlock x:Name="Detected" Style="{StaticResource Subtle}" Margin="0,0,0,16"/>
+
+                <TextBlock Text="{ui:T Gpu.Vendor}" Style="{StaticResource Label}"/>
+                <ComboBox x:Name="VendorBox" Width="200" HorizontalAlignment="Left" SelectionChanged="Vendor_Changed" Margin="0,0,0,16"/>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                    <StackPanel>
+                        <StackPanel x:Name="Steps"/>
+                        <Button x:Name="StoreBtn" Content="{ui:T Gpu.OpenStore}" HorizontalAlignment="Left" Margin="0,16,0,0" Click="Store_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="Badge" CornerRadius="6" Padding="12,8" HorizontalAlignment="Left" Margin="0,0,0,8">
+                    <TextBlock x:Name="BadgeText" FontWeight="SemiBold" FontSize="13"/>
+                </Border>
+                <TextBlock x:Name="TestStatus" Style="{StaticResource Subtle}" Visibility="Collapsed"/>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button x:Name="RecheckBtn" Content="{ui:T Devices.Recheck}" Click="Recheck_Click" Margin="0,0,8,0"/>
+            <Button x:Name="TestBtn" Content="{ui:T Devices.TestNow}" Click="Test_Click" Margin="0,0,8,0"/>
+            <Button Content="{ui:T Gpu.Close}" Style="{StaticResource AccentButton}" IsDefault="True" IsCancel="True" Click="Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

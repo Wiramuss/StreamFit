@@ -1,0 +1,57 @@
+<UserControl x:Class="StreamFit.UI.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:StreamFit.UI">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="32,28,32,28" MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Text="{ui:T Settings.Title}" Style="{StaticResource H1}" Margin="0,0,0,24"/>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{ui:T Settings.Language}" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+                    <ComboBox x:Name="LangBox" Width="240" HorizontalAlignment="Left" SelectionChanged="Lang_Changed"
+                              AutomationProperties.Name="{ui:T Settings.Language}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{ui:T Settings.Startup}" Style="{StaticResource H2}"/>
+                            <TextBlock Text="{ui:T Settings.StartupDesc}" Style="{StaticResource Subtle}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <CheckBox x:Name="StartupSwitch" Grid.Column="1" Style="{StaticResource Switch}" Click="Startup_Click"
+                                  AutomationProperties.Name="{ui:T Settings.Startup}"/>
+                    </Grid>
+                    <Rectangle Height="1" Fill="{DynamicResource LineBrush}" Margin="0,16"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{ui:T Settings.Tray}" Style="{StaticResource H2}"/>
+                            <TextBlock Text="{ui:T Settings.TrayDesc}" Style="{StaticResource Subtle}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <CheckBox x:Name="TraySwitch" Grid.Column="1" Style="{StaticResource Switch}" Click="Tray_Click"
+                                  AutomationProperties.Name="{ui:T Settings.Tray}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{ui:T Settings.Data}" Style="{StaticResource H2}"/>
+                    <TextBlock x:Name="DataPath" Style="{StaticResource Subtle}" Margin="0,4,0,12"/>
+                    <Button Content="{ui:T Settings.OpenFolder}" HorizontalAlignment="Left" Click="OpenFolder_Click"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{ui:T Settings.About}" Style="{StaticResource H2}"/>
+                    <TextBlock x:Name="AboutText" Style="{StaticResource Subtle}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

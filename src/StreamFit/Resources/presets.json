@@ -1,0 +1,19 @@
+[
+  { "name": "Samsung Galaxy S25 Ultra", "width": 3120, "height": 1440 },
+  { "name": "Samsung Galaxy S25+",      "width": 3120, "height": 1440 },
+  { "name": "Samsung Galaxy S25",       "width": 2340, "height": 1080 },
+  { "name": "Samsung Galaxy S24 Ultra", "width": 3120, "height": 1440 },
+  { "name": "Samsung Galaxy S23",       "width": 2340, "height": 1080 },
+  { "name": "Samsung Galaxy A55",       "width": 2340, "height": 1080 },
+  { "name": "iPhone 16 Pro Max",        "width": 2868, "height": 1320 },
+  { "name": "iPhone 16 Pro",            "width": 2622, "height": 1206 },
+  { "name": "iPhone 16 / 15",           "width": 2556, "height": 1179 },
+  { "name": "iPhone 15 Pro Max",        "width": 2796, "height": 1290 },
+  { "name": "Google Pixel 9 Pro XL",    "width": 2992, "height": 1344 },
+  { "name": "Google Pixel 9",           "width": 2424, "height": 1080 },
+  { "name": "Xiaomi 14",                "width": 2670, "height": 1200 },
+  { "name": "OnePlus 12",               "width": 3168, "height": 1440 },
+  { "name": "Samsung Galaxy Tab S9",    "width": 2560, "height": 1600 },
+  { "name": "iPad (10th generation)",   "width": 2360, "height": 1640 },
+  { "name": "iPad Pro 11\"",            "width": 2420, "height": 1668 }
+]

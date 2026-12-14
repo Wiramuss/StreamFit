@@ -1,0 +1,93 @@
+<UserControl x:Class="StreamFit.UI.DevicesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:StreamFit.UI">
+    <Grid Margin="32,28,32,0">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,20">
+            <TextBlock Text="{ui:T Devices.Title}" Style="{StaticResource H1}"/>
+            <TextBlock Text="{ui:T Devices.Subtitle}" Style="{StaticResource Subtle}" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,10,0,20">
+                    <Button x:Name="AddBtn" Content="{ui:T Devices.Add}" Click="Add_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="DelBtn" Content="{ui:T Devices.Delete}" Click="Delete_Click"/>
+                </StackPanel>
+                <ListBox x:Name="ProfileList" SelectionChanged="Profile_Selected" AutomationProperties.Name="{ui:T Devices.Profiles}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding Summary}" Style="{StaticResource Subtle}" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Focusable="False">
+                <StackPanel x:Name="Editor" Margin="0,0,0,28">
+                    <TextBlock x:Name="EmptyText" Text="{ui:T Devices.NoProfile}" Style="{StaticResource Subtle}" Visibility="Collapsed"/>
+                    <StackPanel x:Name="EditorBody">
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="{ui:T Devices.Name}" Style="{StaticResource Label}"/>
+                                <TextBox x:Name="NameBox" TextChanged="Field_Changed" Margin="0,0,0,16"/>
+
+                                <TextBlock Text="{ui:T Devices.Preset}" Style="{StaticResource Label}"/>
+                                <ComboBox x:Name="PresetBox" SelectionChanged="Preset_Changed" Margin="0,0,0,16"/>
+
+                                <TextBlock Text="{ui:T Devices.ScreenSize}" Style="{StaticResource Label}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBox x:Name="ScrW" Width="100" TextChanged="Screen_Changed" AutomationProperties.Name="{ui:T Devices.Width}"/>
+                                    <TextBlock Text="&#x00D7;" Margin="12,0" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="ScrH" Width="100" TextChanged="Screen_Changed" AutomationProperties.Name="{ui:T Devices.Height}"/>
+                                </StackPanel>
+
+                                <TextBlock Text="{ui:T Devices.Match}" Style="{StaticResource Label}"/>
+                                <DockPanel>
+                                    <Button x:Name="DetectBtn" DockPanel.Dock="Right" Content="{ui:T Devices.Detect}" Margin="10,0,0,0" Click="Detect_Click"/>
+                                    <TextBox x:Name="MatchBox" TextChanged="Field_Changed"/>
+                                </DockPanel>
+                                <TextBlock x:Name="MatchHint" Text="{ui:T Devices.MatchHint}" Style="{StaticResource Subtle}" FontSize="12" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{ui:T Devices.Target}" Style="{StaticResource H2}"/>
+                                <TextBlock x:Name="SuggestTitle" Style="{StaticResource Subtle}" Margin="0,4,0,12"/>
+                                <StackPanel x:Name="SuggestPanel"/>
+
+                                <TextBlock Text="{ui:T Devices.CustomTarget}" Style="{StaticResource Label}" Margin="0,8,0,6"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBox x:Name="TgtW" Width="100" TextChanged="Target_Changed" AutomationProperties.Name="{ui:T Devices.Width}"/>
+                                    <TextBlock Text="&#x00D7;" Margin="12,0" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="TgtH" Width="100" TextChanged="Target_Changed" AutomationProperties.Name="{ui:T Devices.Height}"/>
+                                </StackPanel>
+
+                                <TextBlock Text="{ui:T Devices.Refresh}" Style="{StaticResource Label}"/>
+                                <ComboBox x:Name="RefreshBox" Width="200" HorizontalAlignment="Left" SelectionChanged="Refresh_Changed" Margin="0,0,0,20"/>
+
+                                <Border x:Name="Badge" CornerRadius="6" Padding="12,8" HorizontalAlignment="Left" Margin="0,0,0,14">
+                                    <TextBlock x:Name="BadgeText" FontWeight="SemiBold" FontSize="13"/>
+                                </Border>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="HowBtn" Content="{ui:T Devices.HowTo}" Style="{StaticResource AccentButton}" Click="HowTo_Click" Margin="0,0,8,0"/>
+                                    <Button x:Name="RecheckBtn" Content="{ui:T Devices.Recheck}" Click="Recheck_Click" Margin="0,0,8,0"/>
+                                    <Button x:Name="TestBtn" Content="{ui:T Devices.TestNow}" Click="Test_Click"/>
+                                </StackPanel>
+                                <TextBlock x:Name="TestStatus" Style="{StaticResource Subtle}" Margin="0,10,0,0" Visibility="Collapsed"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>
